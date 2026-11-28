@@ -7,6 +7,7 @@ import Skills from './sections/Skills';
 import Work from './sections/Work';
 import Certifications from './sections/Certifications';
 import Experience from './sections/Experience';
+import Education from './sections/Education';
 import Achievements from './sections/Achievements';
 import Contact from './sections/Contact';
 import RevealObserver from './ui/RevealObserver';
@@ -24,6 +25,7 @@ export default function App() {
         {SHOW.work && <Work />}
         {SHOW.certifications && <Certifications />}
         {SHOW.experience && <Experience />}
+        {SHOW.education && <Education />}
         {SHOW.achievements && <Achievements />}
         <Contact />
       </main>

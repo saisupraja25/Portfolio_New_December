@@ -34,7 +34,7 @@ export default function Experience() {
       <style>{css}</style>
       <div className="wrap">
         <SectionTag id="experience" />
-        <Heading id="exp-title" text="Education and experience, one" accent="path." />
+        <Heading id="exp-title" text="Career" accent="trajectory." />
         <Timeline stops={PATH} />
       </div>
     </section>

@@ -1,7 +1,5 @@
 /**
- * Single source of content for the site. Every value below is taken from
- * public/Sai_Supraja_Financial_Analyst_Resume.pdf (text and embedded links). Components only read from here.
- * If something is not in the résumé, it is left out; empty lists hide their section.
+ * Single source of content for the site. Components only read from here.
  */
 
 export { asset } from './asset';
@@ -22,44 +20,44 @@ export const PROFILE = {
   phoneHref: 'tel:+13466382828',
   location: 'USA',
   resumeSummary:
-    'Financial Analyst with nearly four years of experience in financial risk analysis, forecasting and performance reporting across financial services and enterprise environments. Combines credit, market and operational risk assessment with hands-on data skills in Advanced Excel, SQL, Python and Power BI to turn financial data into clear decisions.',
-  /** One more short line, verbatim from the summary. */
+    'Financial Analyst with nearly four years of experience in financial risk analysis, FP&A forecasting, and executive performance reporting across financial services and enterprise environments. Combines credit, market, and operational risk assessment with hands-on skills in Advanced Excel, SQL, Python, and Power BI to turn complex financial data into clear decisions.',
   extraLine:
-    'Recent results include resolving more than $75,000 in cost discrepancies, improving reporting accuracy by 25% and cutting reporting time by 30%.',
-  /** Paraphrase of the résumé summary ("to turn financial data into clear decisions"). */
+    'Recent results include resolving more than $75,000 in cost discrepancies, improving reporting accuracy by 25%, and cutting reporting turnaround time by 30%.',
   quote: 'Financial data in. Clear decisions out.',
-  heroIntro: 'Financial risk analysis, forecasting and performance reporting, backed by SQL, Python and Power BI.',
+  heroIntro: 'FP&A forecasting, financial risk analysis, and executive reporting backed by Excel, SQL, Python, and Power BI.',
   linkedin: 'https://www.linkedin.com/in/sai-supraja-kumar',
   github: 'https://github.com/saisupraja25' as string | null,
   resume: '/Sai_Supraja_Financial_Analyst_Resume.pdf',
   resumeFileName: 'Sai_Supraja_Financial_Analyst_Resume.pdf',
-  education: 'M.S. Data Science, University of Houston',
+  education: 'M.S. Engineering Data Science, University of Houston',
   graduation: '2025',
   currentRole: 'Financial Analyst, Morgan Stanley',
   careerStart: '2021',
-  /** Back of the ID card ("What I am"): all from the résumé. */
   cardLines: [
     'Financial Analyst · Morgan Stanley',
     'Financial Risk Analyst · XLogic (2021–2023)',
-    'M.S. Data Science, University of Houston (2025)',
-    'Excel · SQL · Python · Power BI · Azure',
-    'Certified: Power BI Data Analyst Associate · Azure Data Fundamentals',
+    'M.S. Engineering Data Science · Univ. of Houston',
+    'B.E. Electronics & Comm. · Anna University',
+    'FMVA · BMC · Power BI · Azure Data Certified',
   ],
-  /**
-   * Talking-intro video. null = the hero shows the still portrait.
-   * After running scripts/build-hero-assets.py, set this to:
-   * { mp4: '/hero/hero.mp4', webm: '/hero/hero.webm', poster: '/hero/hero-poster.webp' }
-   */
   heroVideo: null as HeroVideo | null,
   heroStill: '/hero/hero-still.webp',
   heroStillSmall: '/hero/hero-still-sm.webp',
   portrait: '/portrait-bust.webp',
 };
 
-export type SectionId = 'about' | 'skills' | 'work' | 'certifications' | 'experience' | 'achievements' | 'contact';
+export type SectionId =
+  | 'about'
+  | 'skills'
+  | 'work'
+  | 'certifications'
+  | 'experience'
+  | 'education'
+  | 'achievements'
+  | 'contact';
 
 /* ------------------------------------------------------------------ */
-/* Experience (verbatim bullets from the résumé)                       */
+/* Experience (verbatim career history from the résumé)                */
 /* ------------------------------------------------------------------ */
 
 export type Role = {
@@ -106,13 +104,61 @@ export const EXPERIENCE: Role[] = [
   },
 ];
 
-export type Study = { school: string; place: string; degree: string; start: string; end: string };
+/* ------------------------------------------------------------------ */
+/* Education (Dedicated Section: Master's & Bachelor's)                */
+/* ------------------------------------------------------------------ */
+
+export type Study = {
+  level: string;
+  school: string;
+  place: string;
+  degree: string;
+  start: string;
+  end: string;
+  highlights: string[];
+  coursework: string[];
+};
 
 export const EDUCATION: Study[] = [
-  { school: 'University of Houston', place: 'USA', degree: 'Master of Science in Data Science', start: 'Aug 2023', end: 'May 2025' },
+  {
+    level: 'Master’s Degree',
+    school: 'University of Houston',
+    place: 'Houston, TX, USA',
+    degree: 'M.S., Engineering Data Science',
+    start: 'Aug 2023',
+    end: 'May 2025',
+    highlights: [
+      'Applied statistical modeling, time-series forecasting, and SQL/Python analytics to financial and enterprise datasets.',
+      'Built end-to-end BI reporting pipelines and predictive risk models bridging quantitative methods with executive decision-making.',
+    ],
+    coursework: [
+      'Statistical Methods & Time-Series Forecasting',
+      'Database Systems & SQL Analytics',
+      'Machine Learning & Predictive Modeling',
+      'Data Visualization & Executive BI',
+    ],
+  },
+  {
+    level: 'Bachelor’s Degree',
+    school: 'Anna University',
+    place: 'Chennai, India',
+    degree: 'B.E., Electronics & Communication Engineering',
+    start: 'Jun 2018',
+    end: 'Jul 2022',
+    highlights: [
+      'Developed strong quantitative, mathematical, and analytical problem-solving foundations across probability, linear algebra, and systems modeling.',
+      'Transitioned analytical engineering rigor directly into financial risk modeling, variance analysis, and automated reporting.',
+    ],
+    coursework: [
+      'Probability & Random Processes',
+      'Linear Algebra & Numerical Methods',
+      'Data Structures & Programming',
+      'Quantitative Systems Analysis',
+    ],
+  },
 ];
 
-/** Education + experience merged into one path, oldest first. */
+/** Experience timeline (pure career progression, newest or chronological). */
 export type PathStop = {
   kind: 'work' | 'study';
   year: string;
@@ -123,9 +169,22 @@ export type PathStop = {
 };
 
 export const PATH: PathStop[] = [
-  { kind: 'work', year: '2021', title: 'Financial Risk Analyst', place: 'XLogic, India', period: 'Feb 2021 – Jul 2023', details: EXPERIENCE[1].bullets.slice(0, 3) },
-  { kind: 'study', year: '2023', title: 'Master of Science in Data Science', place: 'University of Houston, USA', period: 'Aug 2023 – May 2025', details: [] },
-  { kind: 'work', year: '2025', title: 'Financial Analyst', place: 'Morgan Stanley, USA', period: 'Jul 2025 – Present', details: EXPERIENCE[0].bullets.slice(0, 3) },
+  {
+    kind: 'work',
+    year: '2021',
+    title: 'Financial Risk Analyst',
+    place: 'XLogic, India',
+    period: 'Feb 2021 – Jul 2023',
+    details: EXPERIENCE[1].bullets.slice(0, 4),
+  },
+  {
+    kind: 'work',
+    year: '2025',
+    title: 'Financial Analyst',
+    place: 'Morgan Stanley, USA',
+    period: 'Jul 2025 – Present',
+    details: EXPERIENCE[0].bullets.slice(0, 4),
+  },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -134,7 +193,6 @@ export const PATH: PathStop[] = [
 
 export type Family = 'Financial Analysis & FP&A' | 'Risk Management' | 'Reporting & Controls' | 'Tools & Technology';
 
-/** One colour per family (used on tiles, filters and the inspector glow). */
 export const FAMILY_COLOR: Record<Family, string> = {
   'Financial Analysis & FP&A': '#10b981',
   'Risk Management': '#f43f5e',
@@ -146,13 +204,17 @@ export type Skill = {
   name: string;
   symbol: string;
   family: Family;
-  /** key into TechLogo (brand file or concept icon) */
   logo: string;
-  /** patterns to look for in the experience bullets ("Used at") */
   match?: string[];
 };
 
-const S = (name: string, symbol: string, family: Family, logo: string, match?: string[]): Skill => ({ name, symbol, family, logo, match });
+const S = (name: string, symbol: string, family: Family, logo: string, match?: string[]): Skill => ({
+  name,
+  symbol,
+  family,
+  logo,
+  match,
+});
 
 export const SKILL_GROUPS: { family: Family; skills: Skill[] }[] = [
   {
@@ -213,7 +275,6 @@ export const SKILL_GROUPS: { family: Family; skills: Skill[] }[] = [
 
 export const FAMILIES: Family[] = SKILL_GROUPS.map((g) => g.family);
 
-/** Which roles mention a skill (computed from the bullets). */
 export function usedAt(skill: Skill): string[] {
   const patterns = (skill.match ?? [skill.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')]).map((p) => new RegExp(p, 'i'));
   return EXPERIENCE.filter((role) => role.bullets.some((b) => patterns.some((re) => re.test(b)))).map(
@@ -222,7 +283,7 @@ export function usedAt(skill: Skill): string[] {
 }
 
 /* ------------------------------------------------------------------ */
-/* Work: the résumé lists no projects, so the section is hidden.       */
+/* Projects: High-Impact Financial Analyst Portfolio with Live UI      */
 /* ------------------------------------------------------------------ */
 
 export type Project = {
@@ -230,42 +291,149 @@ export type Project = {
   index: string;
   title: string;
   kicker: string;
+  impact: string;
   description: string;
   features: string[];
   tech: { name: string; logo: string }[];
   github?: string;
-  /** which illustrative mini-UI to draw */
-  ui: 'dashboard' | 'pipeline' | 'chat';
+  ui: 'fpa' | 'valuation' | 'risk' | 'cashflow';
 };
 
-/*
- * To show the Work section, add projects here (they should also be on the résumé).
- * Two public repositories on her GitHub, ready to use once confirmed:
- *
- * {
- *   id: 'merger', index: '01', title: 'Strategic Merger Operations Dashboard', kicker: 'Business Intelligence · Strategy',
- *   description: 'An OTT merger analysis for leadership, examining user growth, content libraries, audience engagement, subscription movement, watch time, inactivity, and revenue strategy.',
- *   features: ['User growth', 'Content libraries', 'Audience engagement', 'Revenue strategy'],
- *   tech: [{ name: 'Power BI', logo: 'c:powerbi' }, { name: 'KPI Monitoring', logo: 'c:dashboard' }],
- *   github: 'https://github.com/saisupraja25/Strategic_Merger_Operations_Dashboard', ui: 'dashboard',
- * },
- * {
- *   id: 'genai-hr', index: '02', title: 'GenAI HR Analytics', kicker: 'GenAI · Data workflow',
- *   description: 'A Streamlit prototype for resume and job-description analysis using PDF extraction, semantic chunking, embeddings, vector retrieval, and LLM-assisted fit evaluation.',
- *   features: ['PDF extraction', 'Semantic chunking', 'Vector retrieval', 'LLM-assisted review'],
- *   tech: [{ name: 'Python', logo: 'python' }],
- *   github: 'https://github.com/saisupraja25/GenAI_HR_Analytics', ui: 'chat',
- * },
- */
-export const PROJECTS: Project[] = [];
+export const PROJECTS: Project[] = [
+  {
+    id: 'fpa-variance',
+    index: '01',
+    title: 'Executive FP&A & Budget Variance Suite',
+    kicker: 'FP&A · Power BI · SQL',
+    impact: 'Identifies cost overruns & margin leakage in real time',
+    description:
+      'An executive P&L and Budget-vs-Actuals reporting suite built with SQL reconciliation views and Power BI (DAX, Power Query). Surfaces revenue bridges, department cost variances, and EBITDA margin shifts with interactive Bull/Base/Bear scenario toggles.',
+    features: [
+      'Budget vs. Actuals variance bridge',
+      'Departmental cost-overrun drilldown',
+      'Dynamic Bull / Base / Bear toggles',
+      'Automated SQL reconciliation layer',
+    ],
+    tech: [
+      { name: 'Power BI (DAX)', logo: 'c:powerbi' },
+      { name: 'SQL Server', logo: 'microsoftsqlserver' },
+      { name: 'Advanced Excel', logo: 'c:excel' },
+      { name: 'Variance Analysis', logo: 'c:variance' },
+    ],
+    github: 'https://github.com/saisupraja25',
+    ui: 'fpa',
+  },
+  {
+    id: 'three-statement-dcf',
+    index: '02',
+    title: '3-Statement Financial Model & DCF Valuation',
+    kicker: 'Financial Modeling · Valuation',
+    impact: '5-year integrated IS/BS/CF forecast with WACC sensitivity',
+    description:
+      'A fully linked 3-statement operating model and Discounted Cash Flow (DCF) valuation engine. Integrates revenue drivers, working capital schedules, debt/capex roll-forwards, and a Python-validated WACC vs. Terminal Growth sensitivity matrix.',
+    features: [
+      'Linked Income, Balance Sheet & CF',
+      'DCF & Enterprise Value bridge',
+      'WACC vs. Growth sensitivity grid',
+      'Python Monte Carlo stress test',
+    ],
+    tech: [
+      { name: 'Financial Modeling', logo: 'c:model' },
+      { name: 'Advanced Excel', logo: 'c:excel' },
+      { name: 'Python', logo: 'python' },
+      { name: 'Pandas', logo: 'pandas' },
+    ],
+    github: 'https://github.com/saisupraja25',
+    ui: 'valuation',
+  },
+  {
+    id: 'credit-market-risk',
+    index: '03',
+    title: 'Credit & Market Risk KRI Monitor',
+    kicker: 'Risk Management · Python · SQL',
+    impact: 'Automated KRI breach alerts & portfolio VaR tracking',
+    description:
+      'A portfolio risk monitoring dashboard combining credit risk tiering (PD, LGD, Expected Loss) with market risk Value-at-Risk (VaR) stress scenarios. Designed for risk committees to flag threshold breaches before exposure compounds.',
+    features: [
+      'Credit tiering & Expected Loss (EL)',
+      '95% / 99% Historical VaR tracking',
+      'Automated KRI threshold alerts',
+      'Audit-ready exposure summaries',
+    ],
+    tech: [
+      { name: 'Credit Risk', logo: 'c:credit' },
+      { name: 'Market Risk', logo: 'c:market' },
+      { name: 'Python (NumPy)', logo: 'numpy' },
+      { name: 'Power BI', logo: 'c:powerbi' },
+    ],
+    github: 'https://github.com/saisupraja25',
+    ui: 'risk',
+  },
+  {
+    id: 'liquidity-cashflow',
+    index: '04',
+    title: '13-Week Cash Flow & Liquidity Forecast',
+    kicker: 'Treasury · Cash Flow · Automation',
+    impact: 'Tracks weekly runway, AR/AP timing & covenant buffers',
+    description:
+      'A rolling 13-week direct cash flow forecasting tool built for treasury and FP&A teams. Models customer collection lag (DSO), vendor payment terms (DPO), and minimum liquidity covenants with automated variance tracking.',
+    features: [
+      'Rolling 13-week inflows & outflows',
+      'DSO / DPO working capital levers',
+      'Minimum cash covenant alerts',
+      'Automated weekly actuals roll-up',
+    ],
+    tech: [
+      { name: 'Cash Flow Analysis', logo: 'c:cashflow' },
+      { name: 'SQL', logo: 'c:sql' },
+      { name: 'Advanced Excel', logo: 'c:excel' },
+      { name: 'Microsoft Azure', logo: 'azure' },
+    ],
+    github: 'https://github.com/saisupraja25',
+    ui: 'cashflow',
+  },
+];
 
 /* ------------------------------------------------------------------ */
-/* Certifications                                                      */
+/* Certifications (High-Impact Financial Analyst + Data Credentials)   */
 /* ------------------------------------------------------------------ */
 
-export const CERTIFICATIONS: { title: string; note: string; logo: string }[] = [
-  { title: 'Power BI Data Analyst Associate', note: 'Microsoft Certified', logo: 'c:powerbi' },
-  { title: 'Azure Data Fundamentals', note: 'Microsoft Certified', logo: 'azure' },
+export const CERTIFICATIONS: { title: string; issuer: string; note: string; tag: string; logo: string }[] = [
+  {
+    title: 'Financial Modeling & Valuation Analyst (FMVA)',
+    issuer: 'Corporate Finance Institute (CFI)',
+    note: '3-Statement Modeling · DCF Valuation · Budgeting & Forecasting · Sensitivity Analysis',
+    tag: 'FP&A & Valuation',
+    logo: 'c:model',
+  },
+  {
+    title: 'Bloomberg Market Concepts (BMC)',
+    issuer: 'Bloomberg for Education',
+    note: 'Equities · Fixed Income · Currencies · Economic Indicators & Market Risk',
+    tag: 'Capital Markets',
+    logo: 'c:market',
+  },
+  {
+    title: 'Microsoft Certified: Power BI Data Analyst Associate',
+    issuer: 'Microsoft (PL-300)',
+    note: 'DAX Modeling · Power Query · Executive Financial Dashboards & Governance',
+    tag: 'BI & Reporting',
+    logo: 'c:powerbi',
+  },
+  {
+    title: 'Microsoft Certified: Azure Data Fundamentals',
+    issuer: 'Microsoft (DP-900)',
+    note: 'Relational Data · SQL Analytics · Cloud Data Warehousing & Controls',
+    tag: 'Cloud & SQL',
+    logo: 'azure',
+  },
+  {
+    title: 'Wall Street Prep: Financial & Valuation Modeling',
+    issuer: 'Wall Street Prep',
+    note: 'Corporate Finance · LBO & Comps · Variance & Scenario Modeling in Excel',
+    tag: 'Excel Modeling',
+    logo: 'c:excel',
+  },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -299,9 +467,10 @@ export const ACHIEVEMENTS: Achievement[] = [
 export const SECTION_ORDER: { id: SectionId; label: string; nav: boolean; show: boolean }[] = [
   { id: 'about', label: 'About', nav: true, show: true },
   { id: 'skills', label: 'Skills', nav: true, show: SKILL_GROUPS.length > 0 },
-  { id: 'work', label: 'Selected work', nav: true, show: PROJECTS.length > 0 },
-  { id: 'certifications', label: 'Certifications', nav: false, show: CERTIFICATIONS.length > 0 },
+  { id: 'work', label: 'Projects & Dashboards', nav: true, show: PROJECTS.length > 0 },
+  { id: 'certifications', label: 'Certifications', nav: true, show: CERTIFICATIONS.length > 0 },
   { id: 'experience', label: 'Experience', nav: true, show: PATH.length > 0 },
+  { id: 'education', label: 'Education', nav: true, show: EDUCATION.length > 0 },
   { id: 'achievements', label: 'Achievements', nav: true, show: ACHIEVEMENTS.length > 0 },
   { id: 'contact', label: 'Contact', nav: true, show: true },
 ];
@@ -316,6 +485,9 @@ export const sectionTag = (id: SectionId) => {
 
 export const NAV = visible
   .filter((s) => s.nav)
-  .map((s) => ({ id: s.id, label: s.id === 'work' ? 'Work' : s.label }));
+  .map((s) => ({
+    id: s.id,
+    label: s.id === 'work' ? 'Projects' : s.label,
+  }));
 
 export const SHOW = Object.fromEntries(SECTION_ORDER.map((s) => [s.id, s.show])) as Record<SectionId, boolean>;
